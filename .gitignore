@@ -1,0 +1,6 @@
+out/
+__pycache__/
+*.onnx
+*.onnx.json
+*.env
+client_secret*.json

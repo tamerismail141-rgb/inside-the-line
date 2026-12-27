@@ -1,0 +1,75 @@
+{
+ "id": "v02-aluminium-can",
+ "title": "How a Flat Sheet Becomes a Drinks Can With No Side Seam",
+ "short_title": "This wall is thinner than paper",
+ "description": "Cupping, wall ironing, coating, necking and seaming: the engineering that turns thin aluminium sheet into a two-piece can.",
+ "tags": [
+  "aluminium can",
+  "how it is made",
+  "manufacturing",
+  "deep drawing",
+  "wall ironing"
+ ],
+ "sources": [
+  "ASME, The Comeback of the Aluminum Can, Part 2: https://www.asme.org/topics-resources/content/comeback-aluminum-can-part-2",
+  "US Patent 10,807,140, drawing and wall ironing of aluminium containers: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10807140"
+ ],
+ "thumb": {
+  "visual": "thumb_can",
+  "lines": [
+   "THINNER",
+   "THAN",
+   "PAPER"
+  ]
+ },
+ "scenes": [
+  {
+   "head": "No seam down the side",
+   "visual": "can_question",
+   "say": "Pick up a drinks can and look for the seam down its side. There isn't one. The body and the base are a single piece of metal, and that piece started out flat.",
+   "short": true
+  },
+  {
+   "head": "1. Make a cup",
+   "visual": "can_cup",
+   "say": "A coil of aluminium alloy sheet, about a quarter of a millimetre thick, feeds into a press called a cupper. It cuts out discs and pushes each one into a shallow cup, roughly 88 millimetres across. At this stage it looks more like a tuna tin than a drinks can.",
+   "short": false
+  },
+  {
+   "head": "2. Stretch the wall",
+   "visual": "can_iron",
+   "say": "Next comes the bodymaker. A punch first redraws the cup to a narrower diameter. Then it drives it through a series of rings, each slightly tighter than the last. The rings squeeze the wall, making it thinner and longer. This is called wall ironing. The base is not ironed, so it stays close to the original thickness.",
+   "short": true
+  },
+  {
+   "head": "How thin is it?",
+   "visual": "can_wall",
+   "say": "The American Society of Mechanical Engineers gives a figure of about 75 microns for the finished wall. That is thinner than a typical sheet of office paper. The metal is put where it is needed: more in the base, which must resist pressure, and very little in the wall.",
+   "short": true
+  },
+  {
+   "head": "3. Trim, clean and coat",
+   "visual": "can_finish",
+   "say": "The top edge comes out uneven, so it is trimmed to a precise height. The can is washed to remove lubricants, then printed on the outside. A protective coating is sprayed inside, so the drink does not sit against bare metal. Ovens cure the ink and the coating.",
+   "short": false
+  },
+  {
+   "head": "4. Narrow the neck",
+   "visual": "can_neck",
+   "say": "Now the top is squeezed inward, in a stage called necking. Forcing it all at once would wrinkle or crush such a thin wall, so it is done in many small steps. The example described by ASME uses eleven. A narrower top takes a smaller lid, which saves metal on every single can.",
+   "short": false
+  },
+  {
+   "head": "5. Seal it",
+   "visual": "can_seam",
+   "say": "The can leaves the factory open, with a small flange around the rim. At the drinks plant it is filled, a lid is placed on top, and the two edges are folded together and pressed tight. That double seam makes an airtight joint without any welding.",
+   "short": false
+  },
+  {
+   "head": "Why it matters",
+   "visual": "can_question",
+   "say": "When a factory makes billions of something, a saving too small to see becomes enormous. The can is a lesson in design for manufacturing: put material only where it does work.",
+   "short": false
+  }
+ ]
+}

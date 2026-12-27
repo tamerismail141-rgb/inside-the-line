@@ -1,0 +1,76 @@
+{
+ "id": "v03-bottleneck",
+ "title": "Why Making One Machine Faster Can Change Nothing",
+ "short_title": "Faster machine. Zero extra output.",
+ "description": "A worked factory example of bottlenecks, takt time and the five focusing steps of the Theory of Constraints.",
+ "tags": [
+  "bottleneck",
+  "theory of constraints",
+  "takt time",
+  "industrial engineering",
+  "lean manufacturing"
+ ],
+ "sources": [
+  "Lean Enterprise Institute, Theory of Constraints and Lean Thinking: https://lean.org/?p=11550",
+  "LeanProduction, Theory of Constraints: https://leanproduction.com/theory-of-constraints",
+  "Eliyahu M. Goldratt and Jeff Cox, The Goal (1984)"
+ ],
+ "thumb": {
+  "visual": "thumb_bn",
+  "lines": [
+   "FASTER",
+   "MACHINE?",
+   "NO GAIN"
+  ]
+ },
+ "scenes": [
+  {
+   "head": "A small factory",
+   "visual": "bn_intro",
+   "say": "Picture a workshop with four steps in a row: cut, drill, paint, and pack. The numbers here are invented to make the arithmetic easy. Cutting takes 40 seconds per part, drilling 55, painting 90, and packing 45. Parts are piling up in front of the painter.",
+   "short": true
+  },
+  {
+   "head": "What sets the output?",
+   "visual": "bn_math",
+   "say": "Assume every step handles one part at a time, and nothing breaks. However quick the other three are, finished parts can only leave as fast as painting allows. One part every 90 seconds is 40 parts an hour. Painting is the bottleneck.",
+   "short": false
+  },
+  {
+   "head": "The expensive mistake",
+   "visual": "bn_wrong",
+   "say": "Now suppose the owner buys a faster cutting machine, taking cutting from 40 seconds down to 30. The cutting station looks brilliant. The factory still makes 40 parts an hour. All the new machine can do is build a queue faster.",
+   "short": true
+  },
+  {
+   "head": "Improve the constraint",
+   "visual": "bn_fix",
+   "say": "Suppose the same money instead brings painting down from 90 seconds to 60. Output jumps from 40 parts an hour to 60. That is 50 percent more from the whole factory, by changing one station.",
+   "short": true
+  },
+  {
+   "head": "The bottleneck moves",
+   "visual": "bn_move",
+   "say": "Keep going and something changes. If painting reaches 50 seconds, it is no longer the slowest step. Drilling, at 55 seconds, now sets the pace, at about 65 parts an hour. Any further money spent on painting adds nothing until drilling improves.",
+   "short": false
+  },
+  {
+   "head": "Compare with demand",
+   "visual": "bn_takt",
+   "say": "Faster is not automatically better. Takt time tells you how fast you need to be. Divide the available working time by what customers want. With seven and a half hours and demand for 450 parts, you need one every 60 seconds. Making parts faster than customers buy them just fills shelves.",
+   "short": false
+  },
+  {
+   "head": "Five steps",
+   "visual": "bn_steps",
+   "say": "Eliyahu Goldratt turned this logic into the Theory of Constraints. Identify the constraint. Exploit it, so it never sits idle. Subordinate everything else to its pace. Elevate it by adding capacity. Then repeat, because the constraint has probably moved.",
+   "short": false
+  },
+  {
+   "head": "Try it yourself",
+   "visual": "bn_math",
+   "say": "Real lines have breakdowns and variation, so measure before you act. But start with one question, at work or at home. Where is the queue? The step behind that queue is a good place to look first.",
+   "short": false
+  }
+ ]
+}

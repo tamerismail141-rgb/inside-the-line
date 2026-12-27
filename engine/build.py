@@ -1,0 +1,147 @@
+"""Render an episode JSON into a video, captions, chapters, thumbnail and a Short.
+Voice: Piper if PIPER_MODEL is set, otherwise ffmpeg's flite (SCRATCH voice, review only).
+Usage: python build.py ../episodes/x.json ../out"""
+import json, os, re, subprocess, sys, tempfile, wave
+import numpy as np
+from PIL import Image, ImageDraw
+from common import *
+import visuals
+
+FPS, SR = 20, 22050
+
+def sentences(s):
+    return [x.strip() for x in re.split(r'(?<=[.?!])\s+', s) if x.strip()]
+
+def synth(line, path, tmp):
+    model = os.environ.get("PIPER_MODEL")
+    say = line.replace("°C"," degrees Celsius").replace("µm"," microns")
+    if model:
+        subprocess.run([sys.executable,"-m","piper","-m",model,"-f",path+".raw.wav","--",say],check=True)
+        src=["-i",path+".raw.wav"]
+    else:
+        tf=os.path.join(tmp,"say.txt"); open(tf,"w").write(say)
+        src=["-f","lavfi","-i",f"flite=textfile={tf}:voice=slt"]
+    subprocess.run(["ffmpeg","-v","error","-y",*src,"-ar",str(SR),"-ac","1","-c:a","pcm_s16le",path],check=True)
+    with wave.open(path) as w:
+        return np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
+
+def music(n):
+    """Original, procedurally generated ambient pad (no third-party rights)."""
+    t=np.arange(n)/SR; out=np.zeros(n,np.float32)
+    chords=[(110,164.8,220),(87.3,130.8,174.6),(130.8,196,261.6),(98,146.8,196)]
+    L=SR*8
+    for i in range(0,n,L):
+        seg=t[i:i+L]; env=np.sin(np.pi*np.arange(len(seg))/L)**.5
+        for f in chords[(i//L)%4]:
+            out[i:i+L]+=(np.sin(2*np.pi*f*seg)*env).astype(np.float32)
+    return out*0.008
+
+def write_wav(path, a):
+    with wave.open(path,"wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(a,-1,1)*32767).astype(np.int16).tobytes())
+
+def narrate(ep, tmp):
+    scenes, audio, pos = [], [], 0.0
+    for si,sc in enumerate(ep["scenes"]):
+        start, caps = pos, []
+        for k,line in enumerate(sentences(sc["say"])):
+            a=synth(line, os.path.join(tmp,f"{si}_{k}.wav"), tmp)
+            d=len(a)/SR
+            words=line.split(); chunks=[" ".join(words[i:i+12]) for i in range(0,len(words),12)]
+            total=sum(map(len,chunks)); c=pos
+            for ch in chunks:
+                cd=d*len(ch)/total; caps.append((c,c+cd,ch)); c+=cd
+            audio += [a, np.zeros(int(SR*.28),np.float32)]; pos += d+.28
+        audio.append(np.zeros(int(SR*.5),np.float32)); pos+=.5
+        scenes.append((start,pos,sc,caps))
+    voice=np.concatenate(audio)
+    return scenes, voice, pos
+
+def frame(ep, scene, t_abs):
+    start,end,sc,caps=scene
+    im=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(im)
+    for x in range(0,W,80): d.line((x,0,x,H),fill=(18,33,54))
+    for y in range(0,H,80): d.line((0,y,W,y),fill=(18,33,54))
+    d.rectangle((0,0,W,12),fill=AMBER)
+    text(d,(80,100),sc["head"],58,anchor="lm")
+    text(d,(1840,100),NAME.upper(),30,MUTED,anchor="rm")
+    getattr(visuals,sc["visual"])(d,(t_abs-start)/(end-start))
+    cap=next((c for a,b,c in caps if a<=t_abs<b+.3),None)
+    if cap:
+        lines=wrap(cap,42,1500)
+        d.rounded_rectangle((180,900-8,1740,900+len(lines)*58+8),14,fill=BLACK)
+        for i,l in enumerate(lines): text(d,(960,929+i*58),l,42)
+    return im
+
+def encoder(path, size, wav):
+    return subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{size[0]}x{size[1]}",
+        "-r",str(FPS),"-i","-","-i",wav,"-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
+        "-c:a","aac","-b:a","160k","-af","loudnorm=I=-16:TP=-1.5","-ar","48000","-shortest","-movflags","+faststart",path],stdin=subprocess.PIPE)
+
+def finish(p):
+    p.stdin.close()
+    if p.wait(): raise RuntimeError("ffmpeg failed")
+
+def stamp(s):
+    ms=int(round(s*1000)); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); s,ms=divmod(ms,1000)
+    return f"{h:02}:{m:02}:{s:02},{ms:03}"
+
+def thumbnail(ep, path):
+    im=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(im)
+    th=ep["thumb"]
+    getattr(visuals,th["visual"])(d,1)
+    y=300
+    for i,l in enumerate(th["lines"]):
+        text(d,(70,y+i*200),l,122,AMBER if i==1 else INK,anchor="lm")
+    d.rectangle((0,H-30,W,H),fill=AMBER)
+    im.resize((1280,720),Image.LANCZOS).save(path,quality=92)
+
+def short(ep, scenes, voice, path, tmp):
+    picks=[s for s in scenes if s[2].get("short")]
+    audio=np.concatenate([voice[int(a*SR):int(b*SR)] for a,b,_,_ in picks])
+    wav=os.path.join(tmp,"short.wav"); write_wav(wav,audio+music(len(audio)))
+    p=encoder(path,(1080,1920),wav)
+    for sc in picks:
+        a,b,s,caps=sc
+        for i in range(int(round((b-a)*FPS))):
+            t=a+i/FPS
+            full=frame(ep,(a,b,s,[]),t).crop((40,180,1880,890))
+            full=full.resize((1080,int(710*1080/1840)),Image.LANCZOS)
+            im=Image.new("RGB",(1080,1920),BG); d=ImageDraw.Draw(im)
+            for j,l in enumerate(wrap(ep["short_title"],74,960)): text(d,(540,300+j*95),l,74,AMBER)
+            im.paste(full,(0,600))
+            cap=next((c for x,y,c in caps if x<=t<y+.3),None)
+            if cap:
+                for j,l in enumerate(wrap(cap,52,940)): text(d,(540,1160+j*72),l,52)
+            text(d,(540,1560),NAME.upper(),36,MUTED)
+            p.stdin.write(im.tobytes())
+    finish(p)
+    return len(audio)/SR
+
+def main(src, outroot):
+    ep=json.load(open(src)); out=os.path.join(outroot,ep["id"]); os.makedirs(out,exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        scenes, voice, total = narrate(ep,tmp)
+        wav=os.path.join(tmp,"mix.wav"); write_wav(wav,voice+music(len(voice)))
+        p=encoder(os.path.join(out,"video.mp4"),(W,H),wav)
+        n=0
+        for sc in scenes:
+            while n/FPS < sc[1]:
+                p.stdin.write(frame(ep,sc,n/FPS).tobytes()); n+=1
+        finish(p)
+        sdur=short(ep,scenes,voice,os.path.join(out,"short.mp4"),tmp)
+    with open(os.path.join(out,"captions.srt"),"w") as f:
+        caps=[c for s in scenes for c in s[3]]
+        for i,(a,b,c) in enumerate(caps,1): f.write(f"{i}\n{stamp(a)} --> {stamp(b)}\n{c}\n\n")
+    chapters="\n".join(f"{int(a//60)}:{int(a%60):02} {s['head']}" for a,_,s,_ in scenes)
+    desc=(ep["description"]+"\n\nChapters\n"+chapters+"\n\nSources\n"+"\n".join(ep["sources"])+
+          "\n\nDiagrams are schematic and not to scale. Narration uses a synthetic voice. Script and visuals produced with AI assistance.")
+    voice_kind="piper" if os.environ.get("PIPER_MODEL") else "scratch"
+    json.dump({"id":ep["id"],"title":ep["title"],"description":desc,"tags":ep["tags"],"categoryId":"27",
+               "duration_s":round(total,1),"short_s":round(sdur,1),"voice":voice_kind,"short_title":ep["short_title"]},
+              open(os.path.join(out,"metadata.json"),"w"),indent=1)
+    thumbnail(ep,os.path.join(out,"thumbnail.jpg"))
+    print(ep["id"],round(total,1),"s; short",round(sdur,1),"s;",voice_kind)
+
+if __name__=="__main__": main(sys.argv[1],sys.argv[2])

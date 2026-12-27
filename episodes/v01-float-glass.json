@@ -1,0 +1,77 @@
+{
+ "id": "v01-float-glass",
+ "title": "How Window Glass Gets So Flat: It Floats on Liquid Metal",
+ "short_title": "Your window was floated on molten metal",
+ "description": "Flat glass is formed by floating it on molten tin. See why that works, how thickness is controlled, and why the ribbon must cool slowly.",
+ "tags": [
+  "float glass",
+  "how glass is made",
+  "manufacturing",
+  "pilkington process",
+  "engineering"
+ ],
+ "sources": [
+  "Pilkington, The Float Process step by step: https://www.pilkington.com/en/global/about/education/the-float-process/the-float-process-step-by-step",
+  "IEEE Spectrum, How plate glass is made: https://spectrum.ieee.org/float-glass/how-plate-glass-is-made",
+  "Guardian Glass, How glass is made: https://www.guardianglass.com/us/en/why-glass/understand-glass/how-glass-is-made",
+  "Wikipedia, Float glass: https://en.wikipedia.org/wiki/Float_glass"
+ ],
+ "thumb": {
+  "visual": "thumb_glass",
+  "lines": [
+   "FLOATED",
+   "ON LIQUID",
+   "METAL"
+  ]
+ },
+ "scenes": [
+  {
+   "head": "Flat without grinding",
+   "visual": "glass_question",
+   "say": "Look through a good window and the world does not wobble. You might assume someone polished that sheet until it was flat. In the float process, nobody does. The secret is a long bath of liquid metal.",
+   "short": true
+  },
+  {
+   "head": "1. Melt the recipe",
+   "visual": "glass_batch",
+   "say": "It starts with silica sand, mixed with soda ash, limestone, dolomite, and recycled broken glass, which the industry calls cullet. The mix goes into a furnace at about 1,500 \u00b0C. The furnace never really stops: raw material goes in at one end while molten glass leaves the other.",
+   "short": false
+  },
+  {
+   "head": "2. Pour it onto tin",
+   "visual": "glass_float",
+   "say": "At around 1,100 \u00b0C, the glass flows out of the furnace and onto a bath of molten tin. It does not sink or mix in. Glass is much less dense than tin, so it floats. Gravity pulls its top surface level, and the tin below gives it a smooth, level bottom surface.",
+   "short": true
+  },
+  {
+   "head": "Why tin?",
+   "visual": "glass_tin",
+   "say": "Tin is unusually well suited to the job. It melts at only 232 \u00b0C, but does not boil until roughly 2,600 \u00b0C. So it stays liquid across the whole forming range. The bath is kept under nitrogen and hydrogen, because oxygen would attack the hot tin.",
+   "short": true
+  },
+  {
+   "head": "3. Control the thickness",
+   "visual": "glass_thickness",
+   "say": "Left alone, the molten glass settles at about 6.8 millimetres thick. That is where gravity and surface tension balance. Rollers above the tin, called top rollers, grip the edges of the ribbon. To make thinner glass, they help stretch it while the line runs faster. They are also used to control thickness and width when a heavier sheet is needed.",
+   "short": false
+  },
+  {
+   "head": "4. Cool it slowly",
+   "visual": "glass_lehr",
+   "say": "The ribbon leaves the tin at about 600 \u00b0C, now solid enough to be lifted onto rollers. But if the surface cooled much faster than the middle, stress would be locked inside. So it travels through a long oven called a lehr, which lowers the temperature gradually. This is annealing.",
+   "short": false
+  },
+  {
+   "head": "5. Inspect and cut",
+   "visual": "glass_cut",
+   "say": "Automated scanners then check the moving ribbon for bubbles and grains of unmelted material. Cutters can be steered around the flaws, so less good glass is wasted. The whole line can be nearly half a kilometre long, and it runs day and night for years.",
+   "short": false
+  },
+  {
+   "head": "The idea worth keeping",
+   "visual": "glass_float",
+   "say": "The process was developed by Alastair Pilkington and colleagues in Britain during the 1950s. Its lesson applies well beyond glass. Instead of correcting a defect after making it, they chose a process where the flat shape forms by itself.",
+   "short": false
+  }
+ ]
+}
