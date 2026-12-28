@@ -1,0 +1,14 @@
+{
+ "s01-train-part1:video": {
+  "state": "uploaded",
+  "sha256": "bc72cf48431bc40b398a70c3f9533d708dc03080a64314b4706ec33eeb70ad0c",
+  "at": "2026-12-28T12:46:23.637419+00:00",
+  "videoId": "CbbKdoEeC4s"
+ },
+ "s01-train-part1:short": {
+  "state": "uploaded",
+  "sha256": "5d84683970e0fbf76f66c69835f190df0bd1048b7072e8a753a5570dd1b352ce",
+  "at": "2026-12-28T12:46:26.360905+00:00",
+  "videoId": "d0Xe1g1PWvQ"
+ }
+}
