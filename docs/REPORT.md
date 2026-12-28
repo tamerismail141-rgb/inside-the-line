@@ -53,7 +53,7 @@ Not used: Pexels/Wikimedia (diagrams are original), Audacity (FFmpeg normalises)
       -> Mon/Thu GitHub Actions: run.py -> build.py (Piper voice, animation, captions, chapters, thumbnail, Short)
       -> qc.py (size, audio, metadata, sources, no scratch voice)
       -> youtube.py (only if AUTO_UPLOAD=1): retries, resumable session, ledger blocks duplicates,
-         video scheduled public +24 h, Short +48 h (your window to cancel)
+         video and Short published immediately (owner's choice, no review window)
       -> state/ (ledger, log) committed back
     Sunday: analytics.py -> state/weekly_report.csv with a suggested action per video
 Daily topic research and script writing are NOT automated: no free, reliable, fact-checking model is wired in.

@@ -29,7 +29,7 @@ def load(path):
 def save(path,d):
     tmp=path+".tmp"; json.dump(d,open(tmp,"w"),indent=1); os.replace(tmp,path)
 
-def publish(folder,ledger_path,access,kind="video",publish_at=None,**kw):
+def publish(folder,ledger_path,access,kind="video",publish_at=None,privacy="private",**kw):
     """Upload once. A 'pending' entry means an earlier run may have succeeded: never re-send blindly."""
     meta=json.load(open(os.path.join(folder,"metadata.json")))
     if meta["voice"]=="scratch": raise ValueError("refusing to upload a scratch-voice render")
@@ -39,7 +39,7 @@ def publish(folder,ledger_path,access,kind="video",publish_at=None,**kw):
         if ledger[key]["state"]=="pending": raise RuntimeError(key+" is pending: check YouTube Studio, then edit the ledger")
         log.info("skip %s: already uploaded",key); return ledger[key]["videoId"]
     title=meta["title"] if kind=="video" else meta["short_title"]+" #Shorts"
-    status=dict(privacyStatus="private",selfDeclaredMadeForKids=False,containsSyntheticMedia=False)
+    status=dict(privacyStatus=privacy,selfDeclaredMadeForKids=False,containsSyntheticMedia=False)
     if publish_at: status["publishAt"]=publish_at
     body=json.dumps(dict(snippet=dict(title=title,description=meta["description"],tags=meta["tags"],categoryId=meta["categoryId"]),status=status)).encode()
     auth={"Authorization":"Bearer "+access}

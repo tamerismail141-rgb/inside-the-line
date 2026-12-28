@@ -1,6 +1,6 @@
 """Scheduled entry point: take the next unpublished episode, render, check, optionally upload.
-Env AUTO_UPLOAD=1 uploads and schedules: video goes public 24 h later, Short 48 h later."""
-import datetime, glob, json, logging, os, subprocess, sys
+Env AUTO_UPLOAD=1 uploads the video and the Short as public immediately."""
+import glob, json, logging, os, subprocess, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.join(ROOT,"automation")); import qc, youtube
 os.makedirs(os.path.join(ROOT,"state"),exist_ok=True)
@@ -18,10 +18,8 @@ def main():
     if problems: logging.error("QC failed %s: %s",eid,problems); return 1
     if os.environ.get("AUTO_UPLOAD")=="1":
         access=youtube.token()
-        now=datetime.datetime.now(datetime.timezone.utc)
-        for kind,hours in (("video",24),("short",48)):
-            at=(now+datetime.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            logging.info("scheduled %s %s for %s",kind,youtube.publish(folder,LEDGER,access,kind,publish_at=at),at)
+        for kind in ("video","short"):   # owner's choice: both go public on upload, no review window
+            logging.info("published %s %s",kind,youtube.publish(folder,LEDGER,access,kind,privacy="public"))
     if os.environ.get("AUTO_UPLOAD")=="1": done[eid]=True; youtube.save(DONE,done)   # preview runs do not consume the queue
     logging.info("done %s",eid); return 0
 if __name__=="__main__": sys.exit(main())

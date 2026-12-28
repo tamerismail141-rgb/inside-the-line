@@ -45,7 +45,7 @@ urllib.request.urlopen=fake; time.sleep=lambda s:None
 os.environ["AUTO_UPLOAD"]="1"
 check("6 upload run survives a dropped connection",run.main()==0)
 posts=[json.loads(b) for u,b in sent if "uploadType=resumable" in u]
-check("7 video and Short are private with a future publish time",len(posts)==2 and all(p["status"]["privacyStatus"]=="private" and p["status"]["publishAt"] for p in posts))
+check("7 video and Short are public immediately",len(posts)==2 and all(p["status"]["privacyStatus"]=="public" and "publishAt" not in p["status"] for p in posts))
 check("8 uploaded episode leaves the queue",run.main()==2)
 n=len(sent); youtube.publish(folder,run.LEDGER,"a") if json.load(open(folder+"/metadata.json"))["voice"]=="piper" else None
 check("9 repeat publish sends nothing",len(sent)==n)
