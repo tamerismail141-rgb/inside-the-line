@@ -163,6 +163,22 @@
    ],
    "short": true,
    "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "night"
+   },
+   "lines": [
+    [
+     "Part two arrives on Monday. Subscribe, so you do not miss it.",
+     "الجزء الثاني يوم الاثنين. اشترك كي لا يفوتك."
+    ]
+   ],
+   "short": true,
+   "head": "THE 5:15  ·  PART 1 OF 3"
   }
  ]
 }

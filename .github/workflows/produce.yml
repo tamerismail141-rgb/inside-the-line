@@ -2,7 +2,7 @@ name: produce
 on:
   schedule: [{cron: "0 12 * * 1,4"}]   # Mon and Thu, 12:00 UTC
   workflow_dispatch:
-permissions: {contents: write}
+permissions: {contents: write, issues: write}
 concurrency: {group: produce, cancel-in-progress: false}
 jobs:
   run:
@@ -28,3 +28,12 @@ jobs:
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add state; git diff --cached --quiet || (git commit -m "state update" && git push)
+      - name: Notify owner
+        if: always() && vars.AUTO_UPLOAD == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS: ${{ job.status }}
+        run: |
+          python automation/notify.py "$STATUS" > note.md
+          gh issue create --title "$([ "$STATUS" = success ] && echo '✅ تقرير النشر' || echo '❌ خطأ في النشر') $(date -u +%F)" --body-file note.md

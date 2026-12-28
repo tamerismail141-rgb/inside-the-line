@@ -18,6 +18,7 @@ P1=[
  S(dict(man=False,woman="stand",sky="night"),[("That night, the station master stopped her at the door.","في تلك الليلة استوقفها ناظر المحطة عند الباب."),
    ("Do not ask him about the girl, he said.","قال لها: لا تسأليه عن البنت."),
    ("No school train has stopped here in twenty years.","لم يتوقف هنا قطار مدارس منذ عشرين سنة.")],True),
+ S(dict(man=True,coat="man",woman="sit",sky="night"),[("Part two arrives on Monday. Subscribe, so you do not miss it.","الجزء الثاني يوم الاثنين. اشترك كي لا يفوتك.")],True),
 ]
 P2=[
  S(dict(man=True,coat="man",woman="stand"),[("Nora did not listen.","لم تستمع نورا إلى النصيحة."),
@@ -37,6 +38,7 @@ P2=[
    ("Nora turned her face to the rails, so he would not see it.","أدارت نورا وجهها نحو القضبان كي لا يراه.")],True),
  S(dict(man=True,coat="man",woman="sit",sky="night"),[("Then, one evening in December, his hands began to shake.","وفي مساء من ديسمبر بدأت يداه ترتجفان."),
    ("If she does not come next week, he said, I do not think I will remember to wait.","قال: إن لم تأتِ الأسبوع القادم، لا أظنني سأتذكر أن أنتظرها.")],True),
+ S(dict(man=True,coat="man",woman="sit",sky="night"),[("The final part arrives on Monday. Subscribe to see how it ends.","الجزء الأخير يوم الاثنين. اشترك لتعرف النهاية.")],True),
 ]
 P3=[
  S(dict(man=True,coat="woman",woman="sit",sky="rain"),[("The next Friday, he gave Nora the raincoat to hold.","في الجمعة التالية أعطى نورا المعطف لتمسكه."),

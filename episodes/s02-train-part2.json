@@ -165,6 +165,22 @@
    ],
    "short": true,
    "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "night"
+   },
+   "lines": [
+    [
+     "The final part arrives on Monday. Subscribe to see how it ends.",
+     "الجزء الأخير يوم الاثنين. اشترك لتعرف النهاية."
+    ]
+   ],
+   "short": true,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
   }
  ]
 }
