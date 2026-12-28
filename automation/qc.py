@@ -10,7 +10,7 @@ def check(folder, allow_scratch=False):
         if name=="short.mp4" and float(r["format"]["duration"])>180: bad.append("short over 3 minutes")
     if len(m["title"])>100: bad.append("title over 100 characters")
     if len(m["description"])>5000: bad.append("description over 5000 characters")
-    if "Sources\nhttp" not in m["description"] and m["description"].count("http")<1: bad.append("no sources")
+    if not m.get("story") and "Sources\nhttp" not in m["description"] and m["description"].count("http")<1: bad.append("no sources")
     if os.path.getsize(os.path.join(folder,"thumbnail.jpg"))>2_000_000: bad.append("thumbnail over 2 MB")
     if m["voice"]=="scratch" and not allow_scratch: bad.append("scratch voice: review only, not publishable")
     return bad

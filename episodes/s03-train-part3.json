@@ -1,0 +1,185 @@
+{
+ "id": "s03-train-part3",
+ "story": true,
+ "title": "قطار الخامسة والربع | الجزء الأخير | قصة حزينة مترجمة",
+ "short_title": "الاسم المطرز في المعطف",
+ "description": "قطار الخامسة والربع، الجزء الأخير من ٣. قصة خيالية قصيرة بصوت إنجليزي وترجمة عربية.\nThe 5:15, part 3 of 3. An original short story with Arabic subtitles.",
+ "tags": [
+  "قصة حزينة",
+  "قصص مترجمة",
+  "قصة قصيرة",
+  "نهاية غير متوقعة",
+  "sad story",
+  "short story"
+ ],
+ "sources": [],
+ "thumb": {
+  "art": {
+   "man": true,
+   "coat": "woman",
+   "woman": "sit",
+   "sky": "night"
+  },
+  "lines": [
+   "الاسم في",
+   "المعطف"
+  ]
+ },
+ "scenes": [
+  {
+   "art": {
+    "man": true,
+    "coat": "woman",
+    "woman": "sit",
+    "sky": "rain"
+   },
+   "lines": [
+    [
+     "The next Friday, he gave Nora the raincoat to hold.",
+     "في الجمعة التالية أعطى نورا المعطف لتمسكه."
+    ],
+    [
+     "It was the first time he had ever let it go.",
+     "كانت أول مرة يتركه من يده."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "tag": true
+   },
+   "lines": [
+    [
+     "Inside the collar, a name was stitched in red thread.",
+     "داخل الياقة اسم مطرّز بخيط أحمر."
+    ],
+    [
+     "Nora.",
+     "نورا."
+    ],
+    [
+     "She did not need to read it. She had worn that coat.",
+     "لم تكن بحاجة لقراءته، فقد ارتدت هذا المعطف من قبل."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "woman",
+    "woman": "sit",
+    "sky": "rain"
+   },
+   "lines": [
+    [
+     "She had not taken the job by chance.",
+     "لم تأخذ هذه الوظيفة بالصدفة."
+    ],
+    [
+     "The care home had told her that every Friday, her father walked to the station.",
+     "أخبرتها دار الرعاية أن أباها يمشي إلى المحطة كل جمعة."
+    ],
+    [
+     "So for one year, she met him for the first time, every single week.",
+     "وطوال سنة كاملة، كانت تتعرف عليه من جديد كل أسبوع."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "woman",
+    "woman": "sit",
+    "train": "arrive"
+   },
+   "lines": [
+    [
+     "The five fifteen pulled in. She took his hand.",
+     "دخل قطار الخامسة والربع، فأمسكت بيده."
+    ],
+    [
+     "Dad, she said. I am home.",
+     "قالت: أبي، لقد عدت إلى البيت."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "woman",
+    "woman": "sit",
+    "child": true
+   },
+   "lines": [
+    [
+     "He looked at her for a long moment. Then he gently shook his head.",
+     "نظر إليها طويلًا، ثم هز رأسه بلطف."
+    ],
+    [
+     "No, love. My Nora is only little.",
+     "قال: لا يا عزيزتي. نورا ابنتي ما زالت صغيرة."
+    ],
+    [
+     "Keep the coat. If you see her, tell her I waited.",
+     "احتفظي بالمعطف، وإن رأيتِها فأخبريها أنني انتظرتها."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "man": false,
+    "coat": "bench",
+    "woman": "stand",
+    "sky": "morning"
+   },
+   "lines": [
+    [
+     "He died in his sleep on Wednesday.",
+     "مات يوم الأربعاء وهو نائم."
+    ],
+    [
+     "On Friday, the bench was empty.",
+     "ويوم الجمعة كان المقعد خاليًا."
+    ]
+   ],
+   "short": false,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  },
+  {
+   "art": {
+    "note": [
+     "The girl at the station",
+     "has my daughter's eyes.",
+     "If it is you, Nora:",
+     "some Fridays, I knew."
+    ]
+   },
+   "lines": [
+    [
+     "Later, she found a note in the pocket, written on one of his clear days.",
+     "ثم وجدت في جيب المعطف ورقة كتبها في أحد أيام صفاء ذهنه."
+    ],
+    [
+     "The girl at the station has my daughter's eyes.",
+     "الفتاة التي في المحطة لها عينا ابنتي."
+    ],
+    [
+     "If it is you, Nora: some Fridays, I knew.",
+     "إن كنتِ أنتِ يا نورا: في بعض الجمع، كنت أعرف."
+    ]
+   ],
+   "short": true,
+   "head": "THE NAME  ·  PART 3 OF 3"
+  }
+ ]
+}

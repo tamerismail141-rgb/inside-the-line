@@ -11,8 +11,8 @@ os.makedirs(T+"/stub/piper"); open(T+"/stub/piper/__init__.py","w").close()
 open(T+"/stub/piper/__main__.py","w").write('''import subprocess,sys
 a=sys.argv; out=a[a.index("-f")+1]; open(out+".txt","w").write(a[-1])
 subprocess.run(["ffmpeg","-v","error","-y","-f","lavfi","-i",f"flite=textfile={out}.txt:voice=slt",out],check=True)''')
-# a two-scene copy of episode 1 keeps the test quick
-ep=json.load(open(sorted(glob.glob(R+"/episodes/*.json"))[0])); ep["scenes"]=ep["scenes"][:2]
+# a two-scene copy of science episode 1 keeps the test quick
+ep=json.load(open(R+"/episodes/v01-float-glass.json")); ep["scenes"]=ep["scenes"][:2]
 for f in glob.glob(R+"/episodes/*.json"): os.remove(f)
 json.dump(ep,open(R+f"/episodes/{ep['id']}.json","w"))
 os.environ.update(PYTHONPATH=T+"/stub",PIPER_MODEL="stub.onnx",YT_CLIENT_ID="x",YT_CLIENT_SECRET="x",YT_REFRESH_TOKEN="x")

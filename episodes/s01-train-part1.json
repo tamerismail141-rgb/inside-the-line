@@ -1,0 +1,168 @@
+{
+ "id": "s01-train-part1",
+ "story": true,
+ "title": "قطار الخامسة والربع | الجزء الأول | قصة حزينة مترجمة",
+ "short_title": "قطار لا يأتي أبدًا",
+ "description": "قطار الخامسة والربع، الجزء الأول من ٣. قصة خيالية قصيرة بصوت إنجليزي وترجمة عربية.\nThe 5:15, part 1 of 3. An original short story with Arabic subtitles.",
+ "tags": [
+  "قصة حزينة",
+  "قصص مترجمة",
+  "قصة قصيرة",
+  "نهاية غير متوقعة",
+  "sad story",
+  "short story"
+ ],
+ "sources": [],
+ "thumb": {
+  "art": {
+   "man": true,
+   "coat": "man"
+  },
+  "lines": [
+   "كان ينتظر",
+   "ابنته"
+  ]
+ },
+ "scenes": [
+  {
+   "art": {
+    "man": true,
+    "coat": "man"
+   },
+   "lines": [
+    [
+     "Every Friday, an old man sits on the same bench at Millbrook station.",
+     "كل يوم جمعة، يجلس رجل عجوز على المقعد نفسه في محطة ميلبروك."
+    ],
+    [
+     "On his knees, he holds a small yellow raincoat.",
+     "وعلى ركبتيه معطف مطر أصفر صغير."
+    ]
+   ],
+   "short": true,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "stand"
+   },
+   "lines": [
+    [
+     "Nora was new at the ticket window.",
+     "كانت نورا جديدة في شباك التذاكر."
+    ],
+    [
+     "She walked over and asked who he was waiting for.",
+     "اقتربت منه وسألته: من تنتظر؟"
+    ]
+   ],
+   "short": true,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "child": true
+   },
+   "lines": [
+    [
+     "My little girl, he said. She comes home from school on the five fifteen.",
+     "قال: ابنتي الصغيرة. تعود من المدرسة في قطار الخامسة والربع."
+    ],
+    [
+     "She is seven. She hates getting wet.",
+     "عمرها سبع سنوات، وتكره أن تبتل."
+    ]
+   ],
+   "short": true,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "train": "arrive"
+   },
+   "lines": [
+    [
+     "At five fifteen, the train arrived.",
+     "في الخامسة والربع وصل القطار."
+    ],
+    [
+     "The doors opened. No child stepped out.",
+     "انفتحت الأبواب، ولم ينزل أي طفل."
+    ]
+   ],
+   "short": false,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "train": "leave"
+   },
+   "lines": [
+    [
+     "He did not look surprised. He only smiled.",
+     "لم يبدُ عليه الاستغراب، بل ابتسم فقط."
+    ],
+    [
+     "She must have missed it, he said. She will be on the next one.",
+     "قال: لا بد أنه فاتها. ستأتي في القطار التالي."
+    ]
+   ],
+   "short": false,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "night"
+   },
+   "lines": [
+    [
+     "Nora stayed with him until the sky turned dark.",
+     "بقيت نورا بجانبه حتى أظلمت السماء."
+    ],
+    [
+     "There was no next one.",
+     "لم يكن هناك قطار تالٍ."
+    ]
+   ],
+   "short": false,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  },
+  {
+   "art": {
+    "man": false,
+    "woman": "stand",
+    "sky": "night"
+   },
+   "lines": [
+    [
+     "That night, the station master stopped her at the door.",
+     "في تلك الليلة استوقفها ناظر المحطة عند الباب."
+    ],
+    [
+     "Do not ask him about the girl, he said.",
+     "قال لها: لا تسأليه عن البنت."
+    ],
+    [
+     "No school train has stopped here in twenty years.",
+     "لم يتوقف هنا قطار مدارس منذ عشرين سنة."
+    ]
+   ],
+   "short": true,
+   "head": "THE 5:15  ·  PART 1 OF 3"
+  }
+ ]
+}

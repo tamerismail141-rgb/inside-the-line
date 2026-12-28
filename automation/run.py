@@ -9,6 +9,8 @@ logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(messa
 LEDGER=os.path.join(ROOT,"state","ledger.json"); DONE=os.path.join(ROOT,"state","rendered.json")
 def main():
     done=youtube.load(DONE); queue=sorted(glob.glob(os.path.join(ROOT,"episodes","*.json")))
+    order=youtube.load(os.path.join(ROOT,"automation","queue.json")) or []   # owner's order; others follow
+    queue.sort(key=lambda p:(order.index(os.path.basename(p)[:-5]) if os.path.basename(p)[:-5] in order else len(order),p))
     todo=[p for p in queue if os.path.basename(p)[:-5] not in done]
     if not todo: logging.error("QUEUE EMPTY: new scripts needed"); return 2
     if len(todo)<3: logging.warning("only %s scripts left in queue",len(todo))

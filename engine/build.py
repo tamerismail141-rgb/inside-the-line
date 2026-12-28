@@ -5,7 +5,7 @@ import json, os, re, subprocess, sys, tempfile, wave
 import numpy as np
 from PIL import Image, ImageDraw
 from common import *
-import visuals
+import visuals, story_art
 
 FPS, SR = 20, 22050
 
@@ -45,11 +45,13 @@ def narrate(ep, tmp):
     scenes, audio, pos = [], [], 0.0
     for si,sc in enumerate(ep["scenes"]):
         start, caps = pos, []
-        for k,line in enumerate(sentences(sc["say"])):
+        pairs=sc.get("lines") or [(x,None) for x in sentences(sc["say"])]
+        for k,(line,subtitle) in enumerate(pairs):
             a=synth(line, os.path.join(tmp,f"{si}_{k}.wav"), tmp)
             d=len(a)/SR
             words=line.split(); chunks=[" ".join(words[i:i+12]) for i in range(0,len(words),12)]
             total=sum(map(len,chunks)); c=pos
+            if subtitle: chunks,total=[subtitle],len(subtitle)
             for ch in chunks:
                 cd=d*len(ch)/total; caps.append((c,c+cd,ch)); c+=cd
             audio += [a, np.zeros(int(SR*.28),np.float32)]; pos += d+.28
@@ -61,14 +63,19 @@ def narrate(ep, tmp):
 def frame(ep, scene, t_abs):
     start,end,sc,caps=scene
     im=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(im)
-    for x in range(0,W,80): d.line((x,0,x,H),fill=(18,33,54))
-    for y in range(0,H,80): d.line((0,y,W,y),fill=(18,33,54))
+    if "art" in sc: story_art.draw(d,(t_abs-start)/(end-start),sc["art"])
+    for x in range(0,W if "art" not in sc else 0,80): d.line((x,0,x,H),fill=(18,33,54))
+    for y in range(0,H if "art" not in sc else 0,80): d.line((0,y,W,y),fill=(18,33,54))
     d.rectangle((0,0,W,12),fill=AMBER)
     text(d,(80,100),sc["head"],58,anchor="lm")
     text(d,(1840,100),NAME.upper(),30,MUTED,anchor="rm")
-    getattr(visuals,sc["visual"])(d,(t_abs-start)/(end-start))
+    if "art" not in sc: getattr(visuals,sc["visual"])(d,(t_abs-start)/(end-start))
     cap=next((c for a,b,c in caps if a<=t_abs<b+.3),None)
-    if cap:
+    if cap and is_ar(cap):
+        lines=wrap_ar(cap,50,1500)
+        d.rounded_rectangle((180,888,1740,906+len(lines)*72),14,fill=BLACK)
+        for i,l in enumerate(lines): rtl(d,(960,933+i*72),l,50)
+    elif cap:
         lines=wrap(cap,42,1500)
         d.rounded_rectangle((180,900-8,1740,900+len(lines)*58+8),14,fill=BLACK)
         for i,l in enumerate(lines): text(d,(960,929+i*58),l,42)
@@ -90,6 +97,11 @@ def stamp(s):
 def thumbnail(ep, path):
     im=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(im)
     th=ep["thumb"]
+    if "art" in th:
+        story_art.draw(d,1,dict(th["art"],noclock=True)); y=330
+        d.rectangle((0,0,W,180),fill=BLACK)
+        for i,l in enumerate(th["lines"]): rtl(d,(1840,y+i*210),l,150,AMBER if i==1 else INK,anchor="rm")
+        im.resize((1280,720),Image.LANCZOS).save(path,quality=92); return
     getattr(visuals,th["visual"])(d,1)
     y=300
     for i,l in enumerate(th["lines"]):
@@ -109,10 +121,16 @@ def short(ep, scenes, voice, path, tmp):
             full=frame(ep,(a,b,s,[]),t).crop((40,180,1880,890))
             full=full.resize((1080,int(710*1080/1840)),Image.LANCZOS)
             im=Image.new("RGB",(1080,1920),BG); d=ImageDraw.Draw(im)
-            for j,l in enumerate(wrap(ep["short_title"],74,960)): text(d,(540,300+j*95),l,74,AMBER)
+            st=ep["short_title"]
+            if is_ar(st):
+                for j,l in enumerate(wrap_ar(st,72,960)): rtl(d,(540,300+j*105),l,72,AMBER)
+            else:
+                for j,l in enumerate(wrap(st,74,960)): text(d,(540,300+j*95),l,74,AMBER)
             im.paste(full,(0,600))
             cap=next((c for x,y,c in caps if x<=t<y+.3),None)
-            if cap:
+            if cap and is_ar(cap):
+                for j,l in enumerate(wrap_ar(cap,56,940)): rtl(d,(540,1160+j*86),l,56)
+            elif cap:
                 for j,l in enumerate(wrap(cap,52,940)): text(d,(540,1160+j*72),l,52)
             text(d,(540,1560),NAME.upper(),36,MUTED)
             p.stdin.write(im.tobytes())
@@ -137,8 +155,10 @@ def main(src, outroot):
     chapters="\n".join(f"{int(a//60)}:{int(a%60):02} {s['head']}" for a,_,s,_ in scenes)
     desc=(ep["description"]+"\n\nChapters\n"+chapters+"\n\nSources\n"+"\n".join(ep["sources"])+
           "\n\nDiagrams are schematic and not to scale. Narration uses a synthetic voice. Script and visuals produced with AI assistance.")
+    story=ep.get("story",False)
+    if story: desc=ep["description"]+"\n\nقصة خيالية. الأصوات اصطناعية، والنص والرسوم بمساعدة الذكاء الاصطناعي."
     voice_kind="piper" if os.environ.get("PIPER_MODEL") else "scratch"
-    json.dump({"id":ep["id"],"title":ep["title"],"description":desc,"tags":ep["tags"],"categoryId":"27",
+    json.dump({"id":ep["id"],"title":ep["title"],"description":desc,"tags":ep["tags"],"categoryId":"24" if story else "27","story":story,
                "duration_s":round(total,1),"short_s":round(sdur,1),"voice":voice_kind,"short_title":ep["short_title"]},
               open(os.path.join(out,"metadata.json"),"w"),indent=1)
     thumbnail(ep,os.path.join(out,"thumbnail.jpg"))

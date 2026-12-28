@@ -1,0 +1,170 @@
+{
+ "id": "s02-train-part2",
+ "story": true,
+ "title": "قطار الخامسة والربع | الجزء الثاني | قصة حزينة مترجمة",
+ "short_title": "كيف عرفت حلوى ابنته؟",
+ "description": "قطار الخامسة والربع، الجزء الثاني من ٣. قصة خيالية قصيرة بصوت إنجليزي وترجمة عربية.\nThe 5:15, part 2 of 3. An original short story with Arabic subtitles.",
+ "tags": [
+  "قصة حزينة",
+  "قصص مترجمة",
+  "قصة قصيرة",
+  "نهاية غير متوقعة",
+  "sad story",
+  "short story"
+ ],
+ "sources": [],
+ "thumb": {
+  "art": {
+   "man": true,
+   "coat": "man",
+   "woman": "sit",
+   "sky": "rain"
+  },
+  "lines": [
+   "كيف",
+   "عرفتِ؟"
+  ]
+ },
+ "scenes": [
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "stand"
+   },
+   "lines": [
+    [
+     "Nora did not listen.",
+     "لم تستمع نورا إلى النصيحة."
+    ],
+    [
+     "The next Friday, she sat beside him again.",
+     "وفي الجمعة التالية جلست بجانبه مرة أخرى."
+    ],
+    [
+     "He did not remember her. She told him her shift had just ended.",
+     "لم يتذكرها. قالت له إن مناوبتها انتهت للتو."
+    ]
+   ],
+   "short": true,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "child": true
+   },
+   "lines": [
+    [
+     "So he told her about his daughter.",
+     "فأخذ يحدثها عن ابنته."
+    ],
+    [
+     "How she counted the carriages out loud, and always got to nine.",
+     "كيف كانت تعد العربات بصوت عالٍ، وتصل دائمًا إلى تسع."
+    ]
+   ],
+   "short": false,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "candy": true
+   },
+   "lines": [
+    [
+     "One Friday, Nora brought a paper bag of lemon sweets.",
+     "وفي إحدى الجمع أحضرت نورا كيس حلوى بالليمون."
+    ],
+    [
+     "He stared at them for a long time.",
+     "حدّق فيها طويلًا."
+    ],
+    [
+     "Those are her favourite, he whispered. How did you know?",
+     "وهمس: هذه حلواها المفضلة. كيف عرفتِ؟"
+    ],
+    [
+     "Nora said it was a lucky guess.",
+     "قالت نورا إنه مجرد تخمين."
+    ]
+   ],
+   "short": true,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "rain"
+   },
+   "lines": [
+    [
+     "Autumn came, and then the rain.",
+     "جاء الخريف، ثم المطر."
+    ],
+    [
+     "Some Fridays he forgot his hat. Some Fridays he forgot the way home.",
+     "في بعض الجمع نسي قبعته، وفي بعضها نسي طريق العودة."
+    ],
+    [
+     "But he never forgot the raincoat.",
+     "لكنه لم ينسَ معطف المطر أبدًا."
+    ]
+   ],
+   "short": false,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "rain",
+    "train": "arrive"
+   },
+   "lines": [
+    [
+     "You are very kind, he told her.",
+     "قال لها: أنتِ طيبة جدًا."
+    ],
+    [
+     "I hope my girl grows up to be just like you.",
+     "أتمنى أن تصبح ابنتي مثلك حين تكبر."
+    ],
+    [
+     "Nora turned her face to the rails, so he would not see it.",
+     "أدارت نورا وجهها نحو القضبان كي لا يراه."
+    ]
+   ],
+   "short": true,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  },
+  {
+   "art": {
+    "man": true,
+    "coat": "man",
+    "woman": "sit",
+    "sky": "night"
+   },
+   "lines": [
+    [
+     "Then, one evening in December, his hands began to shake.",
+     "وفي مساء من ديسمبر بدأت يداه ترتجفان."
+    ],
+    [
+     "If she does not come next week, he said, I do not think I will remember to wait.",
+     "قال: إن لم تأتِ الأسبوع القادم، لا أظنني سأتذكر أن أنتظرها."
+    ]
+   ],
+   "short": true,
+   "head": "LEMON SWEETS  ·  PART 2 OF 3"
+  }
+ ]
+}

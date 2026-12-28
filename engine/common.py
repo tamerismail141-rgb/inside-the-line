@@ -30,6 +30,19 @@ def mix(a, b, t):
 def text(d, xy, s, size=40, fill=INK, anchor="mm", head=True):
     d.text(xy, s, font=font(size, head), fill=fill, anchor=anchor, align="center")
 
+def is_ar(s): return any("\u0600" <= c <= "\u06ff" for c in s)
+
+def rtl(d, xy, s, size=44, fill=INK, anchor="mm"):
+    d.text(xy, s, font=font(size, False), fill=fill, anchor=anchor, direction="rtl", language="ar")
+
+def wrap_ar(s, size, maxw):
+    f, lines, cur = font(size, False), [], ""
+    for w in s.split():
+        t = (cur+" "+w).strip()
+        if not cur or f.getlength(t, direction="rtl", language="ar") <= maxw: cur = t
+        else: lines.append(cur); cur = w
+    return lines + [cur]
+
 def box(d, xy, fill=PANEL, outline=None, r=18, width=4):
     d.rounded_rectangle(xy, r, fill=fill, outline=outline, width=width)
 
