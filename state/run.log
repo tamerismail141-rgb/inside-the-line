@@ -3,3 +3,7 @@
 2026-12-28 12:46:24,901 INFO published video CbbKdoEeC4s
 2026-12-28 12:46:27,161 INFO published short d0Xe1g1PWvQ
 2026-12-28 12:46:27,162 INFO done s01-train-part1
+2026-12-29 17:14:36,197 WARNING thumbnail not set (channel phone verification?): HTTP 403: b'{\n  "error": {\n    "code": 403,\n    "message": "The authenticated user doesn\'t have permissions to upload and set custom video thumbnails.",\n    "errors": [\n      {\n        "message": "The authenticated user doesn\'t have permissions to upload and set custom video thumbnails.",\n        "domain": "you'
+2026-12-29 17:14:36,199 INFO published video qoWeguxKy-s
+2026-12-29 17:14:37,985 INFO published short 67XLnTTazZc
+2026-12-29 17:14:37,986 INFO done s02-train-ending

@@ -10,5 +10,17 @@
   "sha256": "5d84683970e0fbf76f66c69835f190df0bd1048b7072e8a753a5570dd1b352ce",
   "at": "2026-12-28T12:46:26.360905+00:00",
   "videoId": "d0Xe1g1PWvQ"
+ },
+ "s02-train-ending:video": {
+  "state": "uploaded",
+  "sha256": "4e244724a91bba8661c9319d50446c6fd48ae20e65971a7e4921b29060b3c0e2",
+  "at": "2026-12-29T17:14:34.980227+00:00",
+  "videoId": "qoWeguxKy-s"
+ },
+ "s02-train-ending:short": {
+  "state": "uploaded",
+  "sha256": "d1ed54fe349a2101ef4e00e8b6fd0e89714f85645c63d09d888b2b3166964ac5",
+  "at": "2026-12-29T17:14:37.215878+00:00",
+  "videoId": "67XLnTTazZc"
  }
 }
