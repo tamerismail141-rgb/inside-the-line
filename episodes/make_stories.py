@@ -72,3 +72,13 @@ for eid,n,ar,head,scenes,thumb,tl,st in PARTS:
         tags=["قصة حزينة","قصص مترجمة","قصة قصيرة","نهاية غير متوقعة","sad story","short story"],sources=[],
         thumb=dict(art=thumb,lines=tl),scenes=scenes),
         open(os.path.join(here,eid+".json"),"w"),ensure_ascii=False,indent=1)
+
+# Owner asked for the rest of the story in one video: parts 2 and 3 joined, without the "next part" call.
+a=json.load(open(os.path.join(here,"s02-train-part2.json"))); b=json.load(open(os.path.join(here,"s03-train-part3.json")))
+scenes=a["scenes"][:-1]+b["scenes"]
+for s in scenes: s["head"]="THE 5:15  ·  THE ENDING"
+for s in b["scenes"]: s["short"]=False      # the Short must not give the ending away
+b.update(id="s02-train-ending",title="قطار الخامسة والربع | النهاية كاملة | قصة حزينة مترجمة",short_title="كيف عرفت حلوى ابنته؟",
+    description="قطار الخامسة والربع: تكملة القصة حتى النهاية. قصة خيالية قصيرة بصوت إنجليزي وترجمة عربية.\nThe 5:15, the ending. An original short story with Arabic subtitles.",scenes=scenes)
+json.dump(b,open(os.path.join(here,"s02-train-ending.json"),"w"),ensure_ascii=False,indent=1)
+for x in ("s02-train-part2","s03-train-part3"): os.remove(os.path.join(here,x+".json"))
