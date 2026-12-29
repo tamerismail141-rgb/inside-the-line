@@ -12,8 +12,9 @@ FPS, SR = 20, 22050
 def sentences(s):
     return [x.strip() for x in re.split(r'(?<=[.?!])\s+', s) if x.strip()]
 
-def synth(line, path, tmp):
+def synth(line, path, tmp, voice=None):
     model = os.environ.get("PIPER_MODEL")
+    if model and voice: model = os.path.join(os.path.dirname(model), voice+".onnx")
     say = line.replace("°C"," degrees Celsius").replace("µm"," microns")
     if model:
         subprocess.run([sys.executable,"-m","piper","-m",model,"-f",path+".raw.wav","--",say],check=True)
@@ -47,7 +48,7 @@ def narrate(ep, tmp):
         start, caps = pos, []
         pairs=sc.get("lines") or [(x,None) for x in sentences(sc["say"])]
         for k,(line,subtitle) in enumerate(pairs):
-            a=synth(line, os.path.join(tmp,f"{si}_{k}.wav"), tmp)
+            a=synth(line, os.path.join(tmp,f"{si}_{k}.wav"), tmp, ep.get("voice_model"))
             d=len(a)/SR
             words=line.split(); chunks=[" ".join(words[i:i+12]) for i in range(0,len(words),12)]
             total=sum(map(len,chunks)); c=pos
@@ -67,7 +68,8 @@ def frame(ep, scene, t_abs):
     for x in range(0,W if "art" not in sc else 0,80): d.line((x,0,x,H),fill=(18,33,54))
     for y in range(0,H if "art" not in sc else 0,80): d.line((0,y,W,y),fill=(18,33,54))
     d.rectangle((0,0,W,12),fill=AMBER)
-    text(d,(80,100),sc["head"],58,anchor="lm")
+    if is_ar(sc["head"]): rtl(d,(80,100),sc["head"],54,anchor="lm")
+    else: text(d,(80,100),sc["head"],58,anchor="lm")
     text(d,(1840,100),NAME.upper(),30,MUTED,anchor="rm")
     if "art" not in sc: getattr(visuals,sc["visual"])(d,(t_abs-start)/(end-start))
     cap=next((c for a,b,c in caps if a<=t_abs<b+.3),None)

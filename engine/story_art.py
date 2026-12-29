@@ -1,6 +1,7 @@
 """Original drawn scenes for the story series. draw(d, t, o): t in 0..1, o = scene options."""
 import math
 from common import *
+import fight_art
 
 SKIN=(214,170,138); COAT=(74,78,92); UNIFORM=(38,92,110); YELLOW=(245,200,50); WOOD=(120,84,58)
 SKIES={"evening":((74,52,86),(200,118,84)),"rain":((34,44,60),(78,92,110)),"night":((8,14,30),(30,40,70)),"morning":((96,130,168),(216,196,170))}
@@ -26,6 +27,7 @@ def raincoat(d,x,y,s=1.0):
     for k in range(3): d.ellipse((x-5*s,y+(-22+k*22)*s,x+5*s,y+(-12+k*22)*s),fill=(150,110,20))
 
 def draw(d,t,o):
+    if o.get("fight"): return fight_art.draw(d,t,o)
     if o.get("note"): return note(d,t,o["note"])
     if o.get("tag"): return tag(d,t)
     top,bot=SKIES[o.get("sky","evening")]
