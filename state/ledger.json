@@ -22,5 +22,17 @@
   "sha256": "d1ed54fe349a2101ef4e00e8b6fd0e89714f85645c63d09d888b2b3166964ac5",
   "at": "2026-12-29T17:14:37.215878+00:00",
   "videoId": "67XLnTTazZc"
+ },
+ "f01-mountain:video": {
+  "state": "uploaded",
+  "sha256": "d659c80ffd891873df79973780713da2123f78ec4113491e0e1262ed2b91ac56",
+  "at": "2026-12-29T17:33:12.873668+00:00",
+  "videoId": "8UTGzXSGWVY"
+ },
+ "f01-mountain:short": {
+  "state": "uploaded",
+  "sha256": "53c2b67d2158b1520005caa4c092af906cc0e5a2cfae9335b3b9a61658e7d915",
+  "at": "2026-12-29T17:33:15.368102+00:00",
+  "videoId": "V8SgvmarbQA"
  }
 }
