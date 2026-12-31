@@ -34,5 +34,17 @@
   "sha256": "53c2b67d2158b1520005caa4c092af906cc0e5a2cfae9335b3b9a61658e7d915",
   "at": "2026-12-29T17:33:15.368102+00:00",
   "videoId": "V8SgvmarbQA"
+ },
+ "t01-third-bell:video": {
+  "state": "uploaded",
+  "sha256": "dd03f56a01bf71813059700836da64df093bfebac11b740c5c382928fb42c3d2",
+  "at": "2026-12-31T05:12:05.165616+00:00",
+  "videoId": "rziGrXvZEc4"
+ },
+ "t01-third-bell:short": {
+  "state": "uploaded",
+  "sha256": "89c4190fca364b443dd1362f3cb7c4b2a025391f0abc83c2c426082bfb4dd1dd",
+  "at": "2026-12-31T05:12:06.846957+00:00",
+  "videoId": "IojDGalmLP0"
  }
 }
