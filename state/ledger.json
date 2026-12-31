@@ -58,5 +58,17 @@
   "sha256": "83a4afb0340664829e16c4ee4b0ebf6513bc8692adfbfcbb7bc9375d3a13578c",
   "at": "2026-12-31T05:26:04.888017+00:00",
   "videoId": "Hd9rrgAyhoc"
+ },
+ "m01-scale:video": {
+  "state": "uploaded",
+  "sha256": "4dcdff27defe888738a338051a4551f8e18f87a967d9d2785af289c2c473651d",
+  "at": "2026-12-31T05:36:12.953580+00:00",
+  "videoId": "-prnpPtCPhk"
+ },
+ "m01-scale:short": {
+  "state": "uploaded",
+  "sha256": "141db930246519fe4fff460d4e1bcd7bbfd8651060ca001396fde55eabddd717",
+  "at": "2026-12-31T05:36:14.559291+00:00",
+  "videoId": "_9oL3KW0Cso"
  }
 }
