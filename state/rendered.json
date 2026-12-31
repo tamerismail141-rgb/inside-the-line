@@ -6,5 +6,6 @@
  "t01-third-bell": true,
  "r01-barsisa": true,
  "m01-scale": true,
- "m02-door": true
+ "m02-door": true,
+ "m03-bucket": true
 }
