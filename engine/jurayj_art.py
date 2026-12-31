@@ -1,0 +1,112 @@
+"""Faceless, dignified scenes for the Jurayj documentary. draw(d,t,o): o = {sky, items, ref, quote, label, points}."""
+import math, random
+from common import *
+
+SKY={"dawn":((48,60,104),(214,150,112)),"day":((96,148,196),(214,206,180)),"dusk":((54,40,78),(206,116,80)),"night":((8,13,32),(38,50,92))}
+CLAY=(168,110,76); DARK=(96,62,48); GOLD=(236,188,72); SAND=(150,118,86); CREAM=(240,232,208)
+
+def figure(d,x,y,col,s=1.0):
+    d.polygon([(x-62*s,y),(x-36*s,y-180*s),(x+36*s,y-180*s),(x+62*s,y)],fill=col)
+    d.ellipse((x-40*s,y-245*s,x+40*s,y-165*s),fill=col)
+
+def tower(d,x,y,gold=False,broken=0.0,lit=True):
+    """The hermitage. broken 0..1 removes courses from the top."""
+    body,edge=(GOLD,(160,120,30)) if gold else (CLAY,DARK)
+    rows=12; keep=rows-int(broken*8)
+    for r in range(keep):
+        w=150-r*4; yy=y-r*34
+        d.rectangle((x-w,yy-34,x+w,yy),fill=body,outline=edge,width=3)
+        for k in range(-w+(r%2)*40,w,80): d.line((x+k,yy-34,x+k,yy),fill=edge,width=3)
+    top=y-keep*34
+    if broken<=0:
+        d.pieslice((x-105,top-105,x+105,top+105),180,360,fill=body,outline=edge)
+        d.rectangle((x-30,top+40,x+30,top+110),fill=(255,206,112) if lit else (40,28,30))
+        d.pieslice((x-30,top+10,x+30,top+70),180,360,fill=(255,206,112) if lit else (40,28,30))
+    else:
+        r=random.Random(3)
+        for i in range(int(40*broken)):
+            bx=x+r.randrange(-300,300); by=r.randrange(810,862); d.rectangle((bx,by,bx+r.randrange(30,70),by+r.randrange(18,30)),fill=body,outline=edge)
+    d.pieslice((x-42,y-90,x+42,y-6),180,360,fill=(48,30,26)); d.rectangle((x-42,y-48,x+42,y),fill=(48,30,26))
+
+def panel(d,box):
+    d.rounded_rectangle(box,24,fill=(13,20,36),outline=AMBER,width=4)
+
+def draw(d,t,o):
+    top,bot=SKY[o.get("sky","day")]; e=ease(t)
+    for i in range(58): d.rectangle((0,180+i*12,W,192+i*12),fill=mix(top,bot,i/57))
+    r=random.Random(5)
+    if o.get("sky")=="night":
+        for i in range(120):
+            x,y=r.randrange(W),r.randrange(190,540); k=2+int(1.5*(1+math.sin(t*20+i)))
+            d.ellipse((x,y,x+k,y+k),fill=(230,228,210))
+    else:
+        yy=330-int(30*e); d.ellipse((260,yy-60,380,yy+60),fill=(252,228,168))
+    for base,col,ph in ((700,mix(bot,(84,66,64),.62),1),(780,mix(bot,(56,40,34),.84),3)):
+        d.polygon([(x,base+28*math.sin(x/260+ph+t*.35)) for x in range(0,W+20,20)]+[(W,875),(0,875)],fill=col)
+    for it in o.get("items",[]):
+        k,x=it[0],it[1]
+        if k=="tower": tower(d,x,828)
+        elif k=="goldtower": tower(d,x,828,gold=True,lit=False)
+        elif k=="ruin": tower(d,x,828,broken=min(1,.2+e))
+        elif k=="worshipper":
+            b=max(0,math.sin(t*math.pi*3))*16
+            d.ellipse((x-170,820,x+170,855),fill=(110,52,48))
+            d.polygon([(x-80,832),(x-55,742+b),(x+20,722+b),(x+85,832)],fill=(206,200,184))
+            d.ellipse((x+20,704+b*2,x+92,776+b*2),fill=(206,200,184))
+        elif k=="man": figure(d,x,842,(70,78,100))
+        elif k=="woman": figure(d,x+int(it[2]*e) if len(it)>2 else x,842,(72,48,70),.94)
+        elif k=="mother":
+            figure(d,x,842,(52,58,70),.92); d.line((x+30,690,x+70,590),fill=(52,58,70),width=24)
+        elif k=="crowd":
+            for i in range(it[2]):
+                figure(d,x+(i-it[2]/2)*86+int((1-e)*60),852-(i%2)*26,[(86,66,60),(66,72,86),(100,80,62)][i%3],.72)
+        elif k=="tools":
+            for i in range(5):
+                bx=x+i*90-180; a=-.9+.5*math.sin(t*26+i); ex,ey=bx+120*math.sin(a),700-120*math.cos(a)
+                d.line((bx,720,ex,ey),fill=(92,62,40),width=12); d.line((ex-30,ey-6,ex+30,ey+10),fill=(150,158,170),width=16)
+        elif k=="sheep":
+            for i in range(it[2]):
+                sx=x+i*105+int(12*math.sin(t*5+i)); sy=822+(i%2)*20
+                for dx in (-30,20): d.line((sx+dx,sy,sx+dx,sy+32),fill=(50,40,36),width=8)
+                d.ellipse((sx-48,sy-44,sx+42,sy+12),fill=(232,226,210)); d.ellipse((sx+28,sy-48,sx+66,sy-12),fill=(60,48,44))
+        elif k=="houses":
+            for i in range(4):
+                hx=x+i*150; h=110+(i%2)*40
+                d.rectangle((hx-62,826-h,hx+62,826),fill=(138,98,76)); d.rectangle((hx-72,826-h-18,hx+72,826-h),fill=DARK)
+                d.rectangle((hx-16,768,hx+16,826),fill=(48,30,26))
+        elif k=="cradle":
+            sway=int(8*math.sin(t*9))
+            for i in range(9,0,-1): d.ellipse((x-60-i*24,700-i*22,x+60+i*24,780+i*16),fill=mix(mix(top,bot,.75),(255,224,150),.06*(10-i)))
+            d.chord((x-130+sway,700,x+130+sway,850),0,180,fill=(116,76,50))
+            d.ellipse((x-90+sway,742,x+90+sway,796),fill=CREAM)
+        elif k=="rider":
+            x=x+int(260*e); c=(58,42,40)
+            for i,dx in enumerate((-80,-40,45,85)): d.line((x+dx,780,x+dx+int(18*math.sin(t*30+i*1.6)),850),fill=c,width=16)
+            d.ellipse((x-110,725,x+110,815),fill=c); d.polygon([(x+70,750),(x+130,660),(x+165,672),(x+110,785)],fill=c)
+            d.ellipse((x+125,650,x+195,695),fill=c); d.rectangle((x-55,722,x+50,765),fill=(150,40,52))
+            figure(d,x,752,(132,40,58),.6); d.ellipse((x-22,590,x+22,606),fill=GOLD)
+        elif k=="gold":
+            for i in range(14):
+                cx=x+(i%5)*44-90; cy=840-(i//5)*24; d.ellipse((cx-30,cy-12,cx+30,cy+12),fill=GOLD,outline=(160,120,30),width=3)
+        elif k=="scales":
+            tilt=34*e; d.line((x,780,x,500),fill=GOLD,width=14); d.rectangle((x-90,778,x+90,800),fill=GOLD)
+            d.line((x-190,520+tilt,x+190,520-tilt),fill=GOLD,width=12)
+            for s,word in ((1,"النافلة"),(-1,"الأم")):
+                px,py=x+s*190,520-s*tilt
+                d.line((px,py,px-70,py+110),fill=GOLD,width=4); d.line((px,py,px+70,py+110),fill=GOLD,width=4)
+                d.chord((px-90,py+60,px+90,py+160),0,180,fill=GOLD); rtl(d,(px,py+195),word,50)
+    if o.get("quote"):
+        lines=wrap_ar(o["quote"],58,1360); h=len(lines)*92
+        y0=250; panel(d,(220,y0,1700,y0+h+120))
+        rtl(d,(1650,y0+46),o.get("label","نص الحديث"),34,AMBER,anchor="rm")
+        for i,l in enumerate(lines): rtl(d,(960,y0+128+i*92),l,58)
+    if o.get("points"):
+        ps=o["points"]; y0=225; panel(d,(300,y0,1620,y0+110+len(ps)*92))
+        rtl(d,(1570,y0+52),o.get("label","فوائد"),40,AMBER,anchor="rm")
+        for i,p in enumerate(ps):
+            if t*(len(ps)+.5)>=i:
+                yy=y0+140+i*92; d.ellipse((1550,yy-9,1568,yy+9),fill=AMBER); rtl(d,(1525,yy),p,48,anchor="rm")
+    if o.get("ref"):
+        w=int(font(34,False).getlength(o["ref"],direction="rtl",language="ar"))+60
+        d.rounded_rectangle((40,196,40+w,256),16,fill=BLACK,outline=AMBER,width=2); rtl(d,(40+w/2,226),o["ref"],34)
+    # gentle fade between scenes

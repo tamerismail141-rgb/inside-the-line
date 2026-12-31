@@ -27,6 +27,9 @@ def raincoat(d,x,y,s=1.0):
     for k in range(3): d.ellipse((x-5*s,y+(-22+k*22)*s,x+5*s,y+(-12+k*22)*s),fill=(150,110,20))
 
 def draw(d,t,o):
+    if o.get("jurayj"):
+        import jurayj_art
+        return jurayj_art.draw(d,t,o["jurayj"])
     if o.get("moral"):
         import moral_art
         return moral_art.draw(d,t,o["moral"])

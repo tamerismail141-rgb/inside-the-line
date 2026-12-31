@@ -28,8 +28,9 @@ def synth(line, path, tmp, voice=None):
     with wave.open(path) as w:
         return np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 
-def music(n):
+def music(n, on=True):
     """Original, procedurally generated ambient pad (no third-party rights)."""
+    if not on: return np.zeros(n,np.float32)
     t=np.arange(n)/SR; out=np.zeros(n,np.float32)
     chords=[(110,164.8,220),(87.3,130.8,174.6),(130.8,196,261.6),(98,146.8,196)]
     L=SR*8
@@ -118,7 +119,7 @@ def thumbnail(ep, path):
 def short(ep, scenes, voice, path, tmp):
     picks=[s for s in scenes if s[2].get("short")]
     audio=np.concatenate([voice[int(a*SR):int(b*SR)] for a,b,_,_ in picks])
-    wav=os.path.join(tmp,"short.wav"); write_wav(wav,audio+music(len(audio)))
+    wav=os.path.join(tmp,"short.wav"); write_wav(wav,audio+music(len(audio), not ep.get("no_music")))
     p=encoder(path,(1080,1920),wav)
     for sc in picks:
         a,b,s,caps=sc
@@ -147,12 +148,16 @@ def main(src, outroot):
     ep=json.load(open(src)); out=os.path.join(outroot,ep["id"]); os.makedirs(out,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         scenes, voice, total = narrate(ep,tmp)
-        wav=os.path.join(tmp,"mix.wav"); write_wav(wav,voice+music(len(voice)))
+        wav=os.path.join(tmp,"mix.wav"); write_wav(wav,voice+music(len(voice), not ep.get("no_music")))
         p=encoder(os.path.join(out,"video.mp4"),(W,H),wav)
         n=0
         for sc in scenes:
             while n/FPS < sc[1]:
-                p.stdin.write(frame(ep,sc,n/FPS).tobytes()); n+=1
+                im=frame(ep,sc,n/FPS)
+                if ep.get("fade"):
+                    k=min(1,(n/FPS-sc[0]+.05)/.4,(sc[1]-n/FPS+.05)/.4)
+                    if k<1: im=Image.blend(Image.new("RGB",im.size,BLACK),im,max(0,k))
+                p.stdin.write(im.tobytes()); n+=1
         finish(p)
         sdur=short(ep,scenes,voice,os.path.join(out,"short.mp4"),tmp)
     with open(os.path.join(out,"captions.srt"),"w") as f:
