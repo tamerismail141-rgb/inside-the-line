@@ -46,5 +46,17 @@
   "sha256": "89c4190fca364b443dd1362f3cb7c4b2a025391f0abc83c2c426082bfb4dd1dd",
   "at": "2026-12-31T05:12:06.846957+00:00",
   "videoId": "IojDGalmLP0"
+ },
+ "r01-barsisa:video": {
+  "state": "uploaded",
+  "sha256": "777fe891ba4e95ec7c92b1e18fb778e516f0f5480473e06125bbcbcae2e426bd",
+  "at": "2026-12-31T05:26:03.125878+00:00",
+  "videoId": "XN48R7QuxyY"
+ },
+ "r01-barsisa:short": {
+  "state": "uploaded",
+  "sha256": "83a4afb0340664829e16c4ee4b0ebf6513bc8692adfbfcbb7bc9375d3a13578c",
+  "at": "2026-12-31T05:26:04.888017+00:00",
+  "videoId": "Hd9rrgAyhoc"
  }
 }
