@@ -102,6 +102,7 @@ def thumbnail(ep, path):
     if "art" in th:
         story_art.draw(d,1,dict(th["art"],noclock=True)); y=330
         d.rectangle((0,0,W,180),fill=BLACK)
+        if "slide" in th["art"]: d.rectangle((0,180,W,875),fill=(16,28,46))
         for i,l in enumerate(th["lines"]): rtl(d,(1840,y+i*210),l,150,AMBER if i==1 else INK,anchor="rm")
         im.resize((1280,720),Image.LANCZOS).save(path,quality=92); return
     getattr(visuals,th["visual"])(d,1)
@@ -159,6 +160,7 @@ def main(src, outroot):
           "\n\nDiagrams are schematic and not to scale. Narration uses a synthetic voice. Script and visuals produced with AI assistance.")
     story=ep.get("story",False)
     if story: desc=ep["description"]+"\n\nقصة خيالية. الأصوات اصطناعية، والنص والرسوم بمساعدة الذكاء الاصطناعي."
+    if ep.get("lang")=="ar": desc=ep["description"]+"\n\nالمصادر / Sources\n"+"\n".join(ep["sources"])+"\n\nالصوت اصطناعي، والنص والرسوم بمساعدة الذكاء الاصطناعي."
     voice_kind="piper" if os.environ.get("PIPER_MODEL") else "scratch"
     json.dump({"id":ep["id"],"title":ep["title"],"description":desc,"tags":ep["tags"],"categoryId":"24" if story else "27","story":story,
                "duration_s":round(total,1),"short_s":round(sdur,1),"voice":voice_kind,"short_title":ep["short_title"]},
