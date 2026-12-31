@@ -17,12 +17,14 @@ def synth(line, path, tmp, voice=None):
     if model and voice: model = os.path.join(os.path.dirname(model), voice+".onnx")
     say = line.replace("°C"," degrees Celsius").replace("µm"," microns")
     if model:
-        subprocess.run([sys.executable,"-m","piper","-m",model,"-f",path+".raw.wav","--",say],check=True)
+        slow=["--length-scale","1.14","--sentence-silence","0.35"] if is_ar(say) else []
+        subprocess.run([sys.executable,"-m","piper","-m",model,"-f",path+".raw.wav",*slow,"--",say],check=True)
         src=["-i",path+".raw.wav"]
     else:
         tf=os.path.join(tmp,"say.txt"); open(tf,"w").write(say)
         src=["-f","lavfi","-i",f"flite=textfile={tf}:voice=slt"]
-    subprocess.run(["ffmpeg","-v","error","-y",*src,"-ar",str(SR),"-ac","1","-c:a","pcm_s16le",path],check=True)
+    warm=["-af","highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,acompressor=threshold=-18dB:ratio=2.5,aecho=0.8:0.85:45:0.12"] if is_ar(say) else []
+    subprocess.run(["ffmpeg","-v","error","-y",*src,*warm,"-ar",str(SR),"-ac","1","-c:a","pcm_s16le",path],check=True)
     with wave.open(path) as w:
         return np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 
@@ -55,7 +57,8 @@ def narrate(ep, tmp):
             if subtitle: chunks,total=[subtitle],len(subtitle)
             for ch in chunks:
                 cd=d*len(ch)/total; caps.append((c,c+cd,ch)); c+=cd
-            audio += [a, np.zeros(int(SR*.28),np.float32)]; pos += d+.28
+            gap=.55 if subtitle and is_ar(subtitle) else .28
+            audio += [a, np.zeros(int(SR*gap),np.float32)]; pos += d+gap
         audio.append(np.zeros(int(SR*.5),np.float32)); pos+=.5
         scenes.append((start,pos,sc,caps))
     voice=np.concatenate(audio)
