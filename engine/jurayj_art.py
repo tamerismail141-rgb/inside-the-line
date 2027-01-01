@@ -85,6 +85,36 @@ def draw(d,t,o):
             d.ellipse((x-110,725,x+110,815),fill=c); d.polygon([(x+70,750),(x+130,660),(x+165,672),(x+110,785)],fill=c)
             d.ellipse((x+125,650,x+195,695),fill=c); d.rectangle((x-55,722,x+50,765),fill=(150,40,52))
             figure(d,x,752,(132,40,58),.6); d.ellipse((x-22,590,x+22,606),fill=GOLD)
+        elif k=="sage":
+            bob=5*math.sin(t*14); figure(d,x,842+bob,(44,112,92),1.08); d.ellipse((x-30,586+bob,x+30,602+bob),fill=CREAM)
+        elif k=="walkers":
+            n=it[2]; shift=int((1-min(1,t*1.8))*420)*(1 if x>960 else -1)
+            for i in range(n):
+                px=x+(i-n/2)*104+shift; ph=t*38+i*1.7; y=838-abs(math.sin(ph))*14*(t<.56)
+                figure(d,px,y,[(132,84,60),(66,88,120),(118,96,52),(96,62,96)][i%4],.74)
+        elif k=="gifts":
+            for i,col in enumerate(((176,52,68),(52,110,140),(120,80,150))):
+                a=ease(t*3-i*.5); bx=x+i*130-130+int((1-a)*700); h=70+i%2*30
+                d.rectangle((bx-48,844-h,bx+48,844),fill=col); d.rectangle((bx-8,844-h,bx+8,844),fill=GOLD)
+                d.rectangle((bx-54,844-h-16,bx+54,844-h),fill=col); d.ellipse((bx-26,844-h-40,bx,844-h-14),outline=GOLD,width=7); d.ellipse((bx,844-h-40,bx+26,844-h-14),outline=GOLD,width=7)
+        elif k=="book":
+            fy=640+14*math.sin(t*10); fade=min(1,t*1.6) if len(it)>2 and it[2]=="leave" else 0
+            x=x+int(520*fade); fy-=110*fade
+            for i in range(8,0,-1): d.ellipse((x-60-i*20,fy-40-i*18,x+60+i*20,fy+60+i*14),fill=mix(mix(top,bot,.75),(255,226,150),.05*(9-i)))
+            d.polygon([(x,fy-20),(x-110,fy-48),(x-110,fy+42),(x,fy+70)],fill=CREAM); d.polygon([(x,fy-20),(x+110,fy-48),(x+110,fy+42),(x,fy+70)],fill=(226,216,190))
+            for j in range(4): d.line((x-92,fy-22+j*18,x-18,fy-2+j*18),fill=(130,110,80),width=4); d.line((x+92,fy-22+j*18,x+18,fy-2+j*18),fill=(130,110,80),width=4)
+        elif k=="dog":
+            c=(176,128,80); dk=(104,72,48); br=5*math.sin(t*90); tg=22+14*abs(math.sin(t*90))
+            for dx in (-85,-45,35,70): d.line((x+dx,780,x+dx,842),fill=dk,width=22)
+            d.line((x-100,755,x-160,705+int(14*math.sin(t*30))),fill=dk,width=18)
+            d.ellipse((x-110,718-br,x+95,805+br),fill=c); d.ellipse((x+55,650+br,x+165,750+br),fill=c)
+            d.ellipse((x+130,690+br,x+205,735+br),fill=c); d.ellipse((x+190,696+br,x+208,714+br),fill=(30,24,24))
+            d.polygon([(x+68,668+br),(x+40,740+br),(x+92,715+br)],fill=dk); d.ellipse((x+125,676+br,x+139,690+br),fill=(30,24,24))
+            d.rounded_rectangle((x+150,728+br,x+178,728+br+tg),14,fill=(224,96,110))
+        elif k=="question":
+            y=520+20*math.sin(t*8)
+            d.polygon([(x-520,875),(x-180,520),(x,640),(x+200,430),(x+560,875)],fill=(26,22,40))
+            d.text((x,y-170),"؟",font=font(int(170+60*e),False),fill=AMBER,anchor="mm")
         elif k=="gold":
             for i in range(14):
                 cx=x+(i%5)*44-90; cy=840-(i//5)*24; d.ellipse((cx-30,cy-12,cx+30,cy+12),fill=GOLD,outline=(160,120,30),width=3)
