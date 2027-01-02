@@ -39,3 +39,7 @@
 2027-01-01 17:42:30,393 INFO published video g1kZV0NAFkI
 2027-01-01 17:42:32,220 INFO published short rB6giuv-oRY
 2027-01-01 17:42:32,221 INFO done b01-balam
+2027-01-02 11:25:21,424 WARNING thumbnail not set (channel phone verification?): HTTP 403: b'{\n  "error": {\n    "code": 403,\n    "message": "The authenticated user doesn\'t have permissions to upload and set custom video thumbnails.",\n    "errors": [\n      {\n        "message": "The authenticated user doesn\'t have permissions to upload and set custom video thumbnails.",\n        "domain": "you'
+2027-01-02 11:25:21,424 INFO published video d6kRgWPuyWw
+2027-01-02 11:25:24,266 INFO published short rU7T-zKfYQ0
+2027-01-02 11:25:24,266 INFO done s00-saah-trailer
