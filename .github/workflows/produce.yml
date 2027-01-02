@@ -1,6 +1,6 @@
 name: produce
 on:
-  schedule: [{cron: "0 12 * * 1,4"}]   # Mon and Thu, 12:00 UTC
+  schedule: [{cron: "0 9 * * *"}]   # daily, 09:00 UTC (11:00 Cairo)
   workflow_dispatch:
 permissions: {contents: write, issues: write}
 concurrency: {group: produce, cancel-in-progress: false}

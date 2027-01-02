@@ -115,6 +115,29 @@ def draw(d,t,o):
             y=520+20*math.sin(t*8)
             d.polygon([(x-520,875),(x-180,520),(x,640),(x+200,430),(x+560,875)],fill=(26,22,40))
             d.text((x,y-170),"؟",font=font(int(170+60*e),False),fill=AMBER,anchor="mm")
+        elif k=="hourglass":
+            g=GOLD; d.rectangle((x-130,470,x+130,496),fill=g); d.rectangle((x-130,830,x+130,856),fill=g)
+            d.line((x-110,496,x-8,663),fill=g,width=10); d.line((x+110,496,x+8,663),fill=g,width=10)
+            d.line((x-8,663,x-110,830),fill=g,width=10); d.line((x+8,663,x+110,830),fill=g,width=10)
+            a=1-.8*t; d.polygon([(x-92*a,660-150*a),(x+92*a,660-150*a),(x,660)],fill=(232,196,128))
+            d.polygon([(x-104,828),(x+104,828),(x,828-40-110*t)],fill=(232,196,128))
+            d.line((x,663,x,790),fill=(232,196,128),width=5)
+        elif k=="road":
+            d.polygon([(x-300,875),(x-14,640),(x+14,640),(x+300,875)],fill=(52,40,44))
+            for i in range(6):
+                f=((i/6+t*.9)%1); yy=645+230*f*f; d.line((x,yy,x,yy+6+30*f),fill=CREAM,width=int(3+10*f))
+        elif k=="palm":
+            h=60+170*e; d.line((x,845,x+10,845-h),fill=(122,88,54),width=22)
+            for a in (-2.7,-2.1,-1.57,-1.0,-.4):
+                ex=x+10+140*e*math.cos(a)+6*math.sin(t*12+a); ey=845-h+110*e*math.sin(a)+40*e
+                d.line((x+10,845-h,(x+10+ex)/2,ey-40*e),fill=(76,138,78),width=16); d.line(((x+10+ex)/2,ey-40*e,ex,ey),fill=(76,138,78),width=10)
+            d.ellipse((x-70,832,x+80,866),fill=(104,74,52))
+        elif k=="highrise":
+            for i,hh in enumerate((210,330,270,390,240)):
+                h=int(hh*(.35+.65*ease(t*1.6-i*.1))); bx=x+i*100-200
+                d.rectangle((bx-40,845-h,bx+40,845),fill=(70,80,106))
+                for wy in range(845-h+20,830,46):
+                    for wx in (-22,8): d.rectangle((bx+wx,wy,bx+wx+14,wy+22),fill=(255,214,130))
         elif k=="gold":
             for i in range(14):
                 cx=x+(i%5)*44-90; cy=840-(i//5)*24; d.ellipse((cx-30,cy-12,cx+30,cy+12),fill=GOLD,outline=(160,120,30),width=3)
